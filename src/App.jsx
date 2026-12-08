@@ -5,6 +5,7 @@ function App() {
       <div className="tiles">
         <div className="tile">Tile One</div>
         <div className="tile">Tile Two</div>
+        <div className="tile">Tile Three</div>
       </div>
     </div>
   )
