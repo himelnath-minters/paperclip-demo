@@ -17,7 +17,7 @@
   "keywords": ["paperclip", "plugin", "ui"],
   "license": "MIT",
   "devDependencies": {
-    "@paperclipai/plugin-sdk": "2026.1207.0",
+    "@paperclipai/plugin-sdk": "2026.1117.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.8",
     "esbuild": "^0.27.3",
