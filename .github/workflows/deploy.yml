@@ -1,4 +1,8 @@
-name: Deploy pcdemo to EC2 via SSM
+# Deploys the home page (Vite app) and rebuilds the Paperclip plugin in paperclip-plugin/.
+# The plugin was installed once with `paperclipai plugin install /opt/pcdemo-src/paperclip-plugin`;
+# Paperclip watches that folder's dist/ output and reloads the plugin after each build.
+# The install itself needs board login, so it is not part of this workflow.
+name: Deploy pcdemo and Paperclip plugin to EC2 via SSM
 
 on:
   push:
@@ -35,7 +39,12 @@ jobs:
               "git reset --hard origin/main",
               "npm ci",
               "npm run build",
-              "rsync -a --delete dist/ /var/www/pcdemo/"
+              "rsync -a --delete dist/ /var/www/pcdemo/",
+              "echo === Build Paperclip plugin ===",
+              "cd /opt/pcdemo-src/paperclip-plugin",
+              "npm ci",
+              "npm run build",
+              "test -s dist/manifest.js && test -s dist/worker.js && test -s dist/ui/index.js"
             ]' \
             --query "Command.CommandId" --output text)
 
