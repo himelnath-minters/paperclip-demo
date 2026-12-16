@@ -14,7 +14,10 @@ deploys both to one EC2 instance.
 ## Part 1: the home page
 
 A static single-page app (React 18, built with Vite). `src/App.jsx` renders a "Home" heading and five tiles:
-Tile One, Tile Two, Tile Three, Tile 4 and About Us.
+Tile One, Tile Two, Tile Three, Tile 4 and About Us. The tiles and buttons use an Apple-style "liquid glass"
+look (translucent, blurred background with a soft highlight and shadow):
+
+![Home page with liquid glass tiles](docs/screenshots/aie-30-liquid-glass-tiles.png)
 
 ```bash
 npm install
