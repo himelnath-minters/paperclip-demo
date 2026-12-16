@@ -8,7 +8,7 @@ function Home({ account, onSignOut }) {
     <div className="home">
       <div className="userbar">
         <span>{account?.name || account?.username}</span>
-        <button onClick={onSignOut}>Sign out</button>
+        <button className="btn" onClick={onSignOut}>Sign out</button>
       </div>
       <h1>Home</h1>
       <p className="greeting">Hello, {account?.name || account?.username}</p>
@@ -63,7 +63,7 @@ function App() {
       <div className="home">
         <h1>Sign-in failed</h1>
         <p>{error.message}</p>
-        <button onClick={() => setError(null)}>Try again</button>
+        <button className="btn" onClick={() => setError(null)}>Try again</button>
       </div>
     )
   }
