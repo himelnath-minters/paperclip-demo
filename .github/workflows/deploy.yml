@@ -1,4 +1,4 @@
-# Deploys the home page (Vite app) and rebuilds the Paperclip plugin in paperclip-plugin/.
+# Deploys the home page (Vite app, served on port 3000) and rebuilds the Paperclip plugin in paperclip-plugin/.
 # The plugin was installed once with `paperclipai plugin install /opt/pcdemo-src/paperclip-plugin`;
 # Paperclip watches that folder's dist/ output and reloads the plugin after each build.
 # The install itself needs board login, so it is not part of this workflow.
@@ -38,8 +38,14 @@ jobs:
               "git fetch origin main",
               "git reset --hard origin/main",
               "npm ci",
+              "export VITE_AAD_CLIENT_ID=${{ vars.AAD_CLIENT_ID }}",
+              "export VITE_AAD_TENANT_ID=${{ vars.AAD_TENANT_ID }}",
               "npm run build",
               "rsync -a --delete dist/ /var/www/pcdemo/",
+              "echo === Serve home page on port 3000 ===",
+              "cp deploy/pcdemo-3000.conf /etc/nginx/conf.d/pcdemo-3000.conf",
+              "nginx -t",
+              "systemctl reload nginx",
               "echo === Build Paperclip plugin ===",
               "cd /opt/pcdemo-src/paperclip-plugin",
               "npm ci",

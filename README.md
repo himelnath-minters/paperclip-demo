@@ -22,7 +22,25 @@ npm run dev        # local dev server
 npm run build      # writes dist/
 ```
 
-On the demo instance the built `dist/` is copied to `/var/www/pcdemo/` and served over plain HTTP on port 80.
+### Single sign-on (Microsoft Entra ID)
+
+The page signs the user in with MSAL (`@azure/msal-browser` + `@azure/msal-react`). It first tries silent SSO
+(`ssoSilent`) using the existing Entra session, and falls back to a redirect sign-in.
+
+1. In Entra ID, register an app with a **Single-page application** platform and add the redirect URI
+   `http://localhost:3000` (and the URL where the page is served, e.g. the EC2 address).
+2. Copy `.env.example` to `.env.local` and set `VITE_AAD_CLIENT_ID` (and `VITE_AAD_TENANT_ID`, or leave it as
+   `organizations`).
+3. `npm run dev`. These values are baked in at build time, so set them as env vars for deploy builds too.
+
+On the demo instance the built `dist/` is copied to `/var/www/pcdemo/` and served over HTTP on port 3000 by nginx
+(`deploy/pcdemo-3000.conf`, installed by the deploy workflow). Open port 3000 in the instance's security group, and
+add `http://<instance-address>:3000` as a SPA redirect URI in the Entra app registration. The workflow reads the
+repository variables `AAD_CLIENT_ID` and `AAD_TENANT_ID` for the build.
+
+> MSAL needs a secure context. Browsers only allow it on `localhost` or HTTPS, so sign-in on a plain-HTTP
+> `http://<ip>:3000` address fails with a `crypto_nonexistent` error. Put TLS in front (for example a certificate on
+> nginx, or a load balancer) for the deployed page to sign in.
 
 ## Part 2: the Paperclip plugin
 

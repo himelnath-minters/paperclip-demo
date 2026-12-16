@@ -3,6 +3,17 @@ body {
   margin: 2rem;
 }
 
+.userbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.greeting {
+  font-size: 1.25rem;
+}
+
 .tiles {
   display: flex;
   gap: 1rem;
