@@ -16,10 +16,20 @@ const tileStyle = {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  border: "1px solid #ccc",
-  borderRadius: 8,
-  background: "#f5f5f5",
-  color: "#222"
+  borderRadius: 20,
+  background: "linear-gradient(135deg, rgba(199, 210, 254, 0.35), rgba(255, 255, 255, 0.15))",
+  border: "1px solid rgba(255, 255, 255, 0.7)",
+  backdropFilter: "blur(16px) saturate(180%)",
+  WebkitBackdropFilter: "blur(16px) saturate(180%)",
+  boxShadow: "0 8px 32px rgba(31, 38, 135, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.8)",
+  color: "#1d1d1f",
+  fontWeight: 500,
+  transition: "transform 0.2s ease, box-shadow 0.2s ease"
+} as const;
+
+const tileHoverStyle = {
+  transform: "translateY(-2px)",
+  boxShadow: "0 12px 36px rgba(31, 38, 135, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.9)"
 } as const;
 
 const pingButtonStyle = {
@@ -55,6 +65,7 @@ export function DemoHomeWidget(_props: PluginWidgetProps) {
   const [lastPing, setLastPing] = useState<string | null>(null);
   const [isHovering, setIsHovering] = useState(false);
   const [isPressing, setIsPressing] = useState(false);
+  const [hoveredTile, setHoveredTile] = useState<string | null>(null);
 
   async function onPing() {
     const result = (await ping()) as PingResult;
@@ -66,7 +77,12 @@ export function DemoHomeWidget(_props: PluginWidgetProps) {
       <strong>Home</strong>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
         {TILES.map((label) => (
-          <div key={label} style={tileStyle}>
+          <div
+            key={label}
+            style={{ ...tileStyle, ...(hoveredTile === label ? tileHoverStyle : null) }}
+            onMouseEnter={() => setHoveredTile(label)}
+            onMouseLeave={() => setHoveredTile(null)}
+          >
             {label}
           </div>
         ))}
